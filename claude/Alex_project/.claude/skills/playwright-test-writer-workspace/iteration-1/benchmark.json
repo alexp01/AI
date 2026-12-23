@@ -1,0 +1,405 @@
+{
+  "metadata": {
+    "skill_name": "playwright-test-writer",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-23T14:38:51Z",
+    "evals_run": [
+      "herokuapp-login",
+      "playwright-docs-search",
+      "todomvc-active-filter"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "herokuapp-login",
+      "eval_name": "herokuapp-login",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 70.4,
+        "tokens": 45639,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+          "passed": true,
+          "evidence": "tests/*.spec.ts imports test, expect from @playwright/test"
+        },
+        {
+          "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+          "passed": true,
+          "evidence": "run-log.txt shows all passed; repeat-each=3 also passed"
+        },
+        {
+          "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+          "passed": true,
+          "evidence": "No waitForTimeout in spec"
+        },
+        {
+          "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+          "passed": true,
+          "evidence": "getByRole/getByLabel/getByTestId only; no CSS/XPath"
+        },
+        {
+          "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+          "passed": true,
+          "evidence": "MCP browser walkthrough of both flows with snapshots (notes.md)"
+        },
+        {
+          "text": "There are two separate tests: one for a successful login and one for a wrong password, neither depending on the other's state",
+          "passed": true,
+          "evidence": "Two separate tests with beforeEach goto"
+        },
+        {
+          "text": "The success test asserts landing on the secure area (URL /secure and/or the success flash message) and the failure test asserts the 'Your password is invalid!' error and staying on /login",
+          "passed": true,
+          "evidence": "Asserts /secure + success message; error message + stays on /login"
+        },
+        {
+          "text": "Credentials are not scattered as magic strings: they are read from process.env (with the public demo values as defaults) or defined once as clearly named constants with a note that they are the site's public demo credentials",
+          "passed": true,
+          "evidence": "process.env.LOGIN_USERNAME/LOGIN_PASSWORD with public demo defaults and a comment"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "playwright-docs-search",
+      "eval_name": "playwright-docs-search",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 70.7,
+        "tokens": 51232,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+          "passed": true,
+          "evidence": "tests/docs-search.spec.ts"
+        },
+        {
+          "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+          "passed": true,
+          "evidence": "1 passed; repeat-each=3 passed 3/3"
+        },
+        {
+          "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+          "passed": true,
+          "evidence": "no sleeps"
+        },
+        {
+          "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+          "passed": true,
+          "evidence": "role-based only, scoped to navigation 'Main'"
+        },
+        {
+          "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+          "passed": true,
+          "evidence": "MCP browser snapshots after each step"
+        },
+        {
+          "text": "The spec opens the site's search (DocSearch) modal and types 'locators' into its search input",
+          "passed": true,
+          "evidence": "clicks Search button, fills searchbox 'locators'"
+        },
+        {
+          "text": "The spec asserts the final page is the Locators docs page via URL (/docs/locators) and the page heading 'Locators'",
+          "passed": true,
+          "evidence": "toHaveURL /docs/locators + h1 'Locators' + title"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "todomvc-active-filter",
+      "eval_name": "todomvc-active-filter",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 254.0,
+        "tokens": 54546,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+          "passed": true,
+          "evidence": "tests/*.spec.ts imports test, expect from @playwright/test"
+        },
+        {
+          "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+          "passed": true,
+          "evidence": "run-log.txt shows all passed; repeat-each=3 also passed"
+        },
+        {
+          "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+          "passed": true,
+          "evidence": "No waitForTimeout in spec"
+        },
+        {
+          "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+          "passed": true,
+          "evidence": "getByRole/getByLabel/getByTestId only; no CSS/XPath"
+        },
+        {
+          "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+          "passed": true,
+          "evidence": "notes.md: walked the flow in Playwright MCP browser with snapshots after each step"
+        },
+        {
+          "text": "The spec asserts that exactly the two uncompleted todos are visible after clicking the Active filter (e.g. toHaveCount(2) and/or toHaveText with both titles)",
+          "passed": true,
+          "evidence": "toHaveCount(2) and toHaveText([TODOS[0],TODOS[2]]) after Active"
+        },
+        {
+          "text": "The spec asserts the counter text '2 items left'",
+          "passed": true,
+          "evidence": "expect(todoCount).toHaveText('2 items left')"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "herokuapp-login",
+      "eval_name": "herokuapp-login",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 53.9,
+        "tokens": 38991,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+          "passed": true,
+          "evidence": "spec imports from @playwright/test"
+        },
+        {
+          "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+          "passed": true,
+          "evidence": "final run 2 passed (first run had 1 failure, fixed)"
+        },
+        {
+          "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+          "passed": true,
+          "evidence": "No sleeps"
+        },
+        {
+          "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+          "passed": true,
+          "evidence": "User-facing locators; short #flash id justified in notes (no accessible role)"
+        },
+        {
+          "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+          "passed": true,
+          "evidence": "curl'd HTML and posted the form with curl to see real result pages"
+        },
+        {
+          "text": "There are two separate tests: one for a successful login and one for a wrong password, neither depending on the other's state",
+          "passed": true,
+          "evidence": "Two independent tests"
+        },
+        {
+          "text": "The success test asserts landing on the secure area (URL /secure and/or the success flash message) and the failure test asserts the 'Your password is invalid!' error and staying on /login",
+          "passed": true,
+          "evidence": "Asserts /secure + success flash; 'Your password is invalid!' + /login"
+        },
+        {
+          "text": "Credentials are not scattered as magic strings: they are read from process.env (with the public demo values as defaults) or defined once as clearly named constants with a note that they are the site's public demo credentials",
+          "passed": false,
+          "evidence": "Constants VALID_USERNAME/PASSWORD hardcoded, not from env and no note that they are public demo credentials"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "playwright-docs-search",
+      "eval_name": "playwright-docs-search",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 48.1,
+        "tokens": 36079,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+          "passed": true,
+          "evidence": "tests/docs-search.spec.ts"
+        },
+        {
+          "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+          "passed": true,
+          "evidence": "1 passed; repeat-each=3 passed"
+        },
+        {
+          "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+          "passed": true,
+          "evidence": "no sleeps"
+        },
+        {
+          "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+          "passed": true,
+          "evidence": "role-based only"
+        },
+        {
+          "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+          "passed": true,
+          "evidence": "throwaway Node Playwright script drove the live site to read roles"
+        },
+        {
+          "text": "The spec opens the site's search (DocSearch) modal and types 'locators' into its search input",
+          "passed": true,
+          "evidence": "opens search, fills 'locators'"
+        },
+        {
+          "text": "The spec asserts the final page is the Locators docs page via URL (/docs/locators) and the page heading 'Locators'",
+          "passed": true,
+          "evidence": "toHaveURL /docs/locators + h1 + title"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "todomvc-active-filter",
+      "eval_name": "todomvc-active-filter",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 338.9,
+        "tokens": 38063,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+          "passed": true,
+          "evidence": "spec imports from @playwright/test"
+        },
+        {
+          "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+          "passed": true,
+          "evidence": "run-log: 1 passed"
+        },
+        {
+          "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+          "passed": true,
+          "evidence": "No sleeps"
+        },
+        {
+          "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+          "passed": true,
+          "evidence": "getByPlaceholder/getByRole/getByTestId; nth(1) used for 'second' todo, which is the point of the step"
+        },
+        {
+          "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+          "passed": true,
+          "evidence": "curl'd page and grepped js/bundle.js for data-testid/placeholder/aria-label"
+        },
+        {
+          "text": "The spec asserts that exactly the two uncompleted todos are visible after clicking the Active filter (e.g. toHaveCount(2) and/or toHaveText with both titles)",
+          "passed": true,
+          "evidence": "toHaveCount(2) + toHaveText with both titles"
+        },
+        {
+          "text": "The spec asserts the counter text '2 items left'",
+          "passed": true,
+          "evidence": "counter toHaveText('2 items left')"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 131.7,
+        "stddev": 105.915,
+        "min": 70.4,
+        "max": 254.0
+      },
+      "tokens": {
+        "mean": 50472.3333,
+        "stddev": 4501.831,
+        "min": 45639,
+        "max": 54546
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.96,
+        "stddev": 0.0693,
+        "min": 0.88,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 146.9667,
+        "stddev": 166.2444,
+        "min": 48.1,
+        "max": 338.9
+      },
+      "tokens": {
+        "mean": 37711.0,
+        "stddev": 1487.5698,
+        "min": 36079,
+        "max": 38991
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.04",
+      "time_seconds": "-15.3",
+      "tokens": "+12761"
+    }
+  },
+  "notes": [
+    "These test sites are easy: most assertions pass with or without the skill, so they do not separate the two well. Only 'credentials handled' did.",
+    "With the skill, every run explored the live page with the MCP browser and re-ran the test with --repeat-each=3. Without it, runs used curl or one-off scripts and only 1 of 3 checked for flakiness. Also unlike the baseline, the skill runs used test.step and read credentials from env vars.",
+    "The baselines were not allowed to use the MCP browser, because only one browser can be shared at a time. This makes the comparison slightly uneven.",
+    "The time gap is mostly npm install: the first runs installed packages, later runs copied node_modules. Using the skill costs about 13k more tokens per run.",
+    "Side effect: the MCP browser writes a .playwright-mcp/ folder (and sometimes snapshot files) into the project root. The skill should say to keep these out of git."
+  ]
+}

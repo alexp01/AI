@@ -1,0 +1,13 @@
+{
+  "eval_name": "playwright-docs-search",
+  "prompt": "can u automate this flow for me: go to playwright.dev, open the site search, type 'locators', pick the Locators result and verify we end up on the Locators docs page",
+  "assertions": [
+    "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+    "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+    "The spec contains no page.waitForTimeout() or other fixed sleeps",
+    "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+    "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+    "The spec opens the site's search (DocSearch) modal and types 'locators' into its search input",
+    "The spec asserts the final page is the Locators docs page via URL (/docs/locators) and the page heading 'Locators'"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+      "passed": true,
+      "evidence": "tests/*.spec.ts imports test, expect from @playwright/test"
+    },
+    {
+      "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+      "passed": true,
+      "evidence": "run-log.txt shows all passed; repeat-each=3 also passed"
+    },
+    {
+      "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+      "passed": true,
+      "evidence": "No waitForTimeout in spec"
+    },
+    {
+      "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+      "passed": true,
+      "evidence": "getByRole/getByLabel/getByTestId only; no CSS/XPath"
+    },
+    {
+      "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+      "passed": true,
+      "evidence": "notes.md: walked the flow in Playwright MCP browser with snapshots after each step"
+    },
+    {
+      "text": "The spec asserts that exactly the two uncompleted todos are visible after clicking the Active filter (e.g. toHaveCount(2) and/or toHaveText with both titles)",
+      "passed": true,
+      "evidence": "toHaveCount(2) and toHaveText([TODOS[0],TODOS[2]]) after Active"
+    },
+    {
+      "text": "The spec asserts the counter text '2 items left'",
+      "passed": true,
+      "evidence": "expect(todoCount).toHaveText('2 items left')"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

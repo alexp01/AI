@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+      "passed": true,
+      "evidence": "spec imports from @playwright/test"
+    },
+    {
+      "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+      "passed": true,
+      "evidence": "final run 2 passed (first run had 1 failure, fixed)"
+    },
+    {
+      "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+      "passed": true,
+      "evidence": "No sleeps"
+    },
+    {
+      "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+      "passed": true,
+      "evidence": "User-facing locators; short #flash id justified in notes (no accessible role)"
+    },
+    {
+      "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+      "passed": true,
+      "evidence": "curl'd HTML and posted the form with curl to see real result pages"
+    },
+    {
+      "text": "There are two separate tests: one for a successful login and one for a wrong password, neither depending on the other's state",
+      "passed": true,
+      "evidence": "Two independent tests"
+    },
+    {
+      "text": "The success test asserts landing on the secure area (URL /secure and/or the success flash message) and the failure test asserts the 'Your password is invalid!' error and staying on /login",
+      "passed": true,
+      "evidence": "Asserts /secure + success flash; 'Your password is invalid!' + /login"
+    },
+    {
+      "text": "Credentials are not scattered as magic strings: they are read from process.env (with the public demo values as defaults) or defined once as clearly named constants with a note that they are the site's public demo credentials",
+      "passed": false,
+      "evidence": "Constants VALID_USERNAME/PASSWORD hardcoded, not from env and no note that they are public demo credentials"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 1,
+    "total": 8,
+    "pass_rate": 0.88
+  }
+}

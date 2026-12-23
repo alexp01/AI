@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+      "passed": true,
+      "evidence": "tests/*.spec.ts imports test, expect from @playwright/test"
+    },
+    {
+      "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+      "passed": true,
+      "evidence": "run-log.txt shows all passed; repeat-each=3 also passed"
+    },
+    {
+      "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+      "passed": true,
+      "evidence": "No waitForTimeout in spec"
+    },
+    {
+      "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+      "passed": true,
+      "evidence": "getByRole/getByLabel/getByTestId only; no CSS/XPath"
+    },
+    {
+      "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+      "passed": true,
+      "evidence": "MCP browser walkthrough of both flows with snapshots (notes.md)"
+    },
+    {
+      "text": "There are two separate tests: one for a successful login and one for a wrong password, neither depending on the other's state",
+      "passed": true,
+      "evidence": "Two separate tests with beforeEach goto"
+    },
+    {
+      "text": "The success test asserts landing on the secure area (URL /secure and/or the success flash message) and the failure test asserts the 'Your password is invalid!' error and staying on /login",
+      "passed": true,
+      "evidence": "Asserts /secure + success message; error message + stays on /login"
+    },
+    {
+      "text": "Credentials are not scattered as magic strings: they are read from process.env (with the public demo values as defaults) or defined once as clearly named constants with a note that they are the site's public demo credentials",
+      "passed": true,
+      "evidence": "process.env.LOGIN_USERNAME/LOGIN_PASSWORD with public demo defaults and a comment"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

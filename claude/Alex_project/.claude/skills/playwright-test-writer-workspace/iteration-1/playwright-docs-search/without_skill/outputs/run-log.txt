@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/docs-search.spec.ts:3:5 › search for "locators" and open the Locators docs page (5.3s)
+
+  1 passed (6.3s)

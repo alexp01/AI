@@ -1,0 +1,13 @@
+{
+  "eval_name": "todomvc-active-filter",
+  "prompt": "write a playwright test for the todo app at https://demo.playwright.dev/todomvc : add 3 todos, mark the second one as completed, then click the Active filter and check that only the 2 uncompleted todos are shown and the counter says 2 items left",
+  "assertions": [
+    "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+    "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+    "The spec contains no page.waitForTimeout() or other fixed sleeps",
+    "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+    "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+    "The spec asserts that exactly the two uncompleted todos are visible after clicking the Active filter (e.g. toHaveCount(2) and/or toHaveText with both titles)",
+    "The spec asserts the counter text '2 items left'"
+  ]
+}

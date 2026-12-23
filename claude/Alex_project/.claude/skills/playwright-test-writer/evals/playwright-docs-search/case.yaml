@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: playwright-docs-search
+expected_outcome: |
+  A TypeScript Playwright spec that opens the DocSearch modal on playwright.dev, searches 'locators', opens the Locators result and asserts the Locators docs page (URL and heading), and passes when run.

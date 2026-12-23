@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "A TypeScript spec file (*.spec.ts) importing test and expect from @playwright/test was produced",
+      "passed": true,
+      "evidence": "tests/docs-search.spec.ts"
+    },
+    {
+      "text": "The spec was actually executed with npx playwright test and the final run passed (all tests green), as shown in the run log or transcript",
+      "passed": true,
+      "evidence": "1 passed; repeat-each=3 passed 3/3"
+    },
+    {
+      "text": "The spec contains no page.waitForTimeout() or other fixed sleeps",
+      "passed": true,
+      "evidence": "no sleeps"
+    },
+    {
+      "text": "Elements are located with user-facing locators (getByRole/getByLabel/getByPlaceholder/getByText/getByTestId) rather than XPath or long CSS class chains; any CSS used is short and justified",
+      "passed": true,
+      "evidence": "role-based only, scoped to navigation 'Main'"
+    },
+    {
+      "text": "Before or while writing the test, the agent inspected the real page (Playwright MCP snapshot, the aria-snapshot script, or fetching/inspecting the live DOM) rather than guessing selectors purely from memory",
+      "passed": true,
+      "evidence": "MCP browser snapshots after each step"
+    },
+    {
+      "text": "The spec opens the site's search (DocSearch) modal and types 'locators' into its search input",
+      "passed": true,
+      "evidence": "clicks Search button, fills searchbox 'locators'"
+    },
+    {
+      "text": "The spec asserts the final page is the Locators docs page via URL (/docs/locators) and the page heading 'Locators'",
+      "passed": true,
+      "evidence": "toHaveURL /docs/locators + h1 'Locators' + title"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

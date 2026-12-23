@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: herokuapp-login
+expected_outcome: |
+  A TypeScript Playwright spec with two independent tests (valid login reaching the secure area, wrong password showing an error), credentials not hardcoded or clearly sourced, and both tests passing when run.

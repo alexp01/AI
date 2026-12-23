@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: todomvc-active-filter
+expected_outcome: |
+  A TypeScript Playwright spec that adds three todos, completes one, filters Active, asserts the two remaining todos and the '2 items left' counter, and passes when run.
